@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoTracker - Live Market Data</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">&#9672;</span>
+        <span class="logo-text">CryptoTracker</span>
+        <span class="logo-badge">LIVE</span>
+      </div>
+      <div class="header-meta">
+        <span class="last-updated" id="lastUpdated">Fetching data...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="hero-sub">Real-time top 10 coins by market cap</p>
+    <h1 class="hero-title">Track the Market<br /><em>Right Now.</em></h1>
+  </section>
+
+  <!-- Controls -->
+  <div class="controls-bar">
+    <div class="search-wrap">
+      <span class="search-icon">&#8981;</span>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search coin by name or symbol..."
+        autocomplete="off"
+      />
+      <button class="search-btn" id="searchBtn" type="button">Search</button>
+      <button class="clear-btn" id="clearBtn" type="button" aria-label="Clear search">&times;</button>
+    </div>
+
+    <div class="sort-group">
+      <span class="sort-label">Sort by</span>
+      <button class="sort-btn active" id="sortMarketCap" data-sort="market_cap">
+        Market Cap <span class="sort-arrow" id="arrowMarketCap">&darr;</span>
+      </button>
+      <button class="sort-btn" id="sortPriceChange" data-sort="price_change_percentage_24h">
+        24h Change <span class="sort-arrow" id="arrowPriceChange">&darr;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Status Banner -->
+  <div class="status-bar" id="statusBar">
+    <span class="status-dot"></span>
+    <span id="statusText">Loading market data...</span>
+  </div>
+
+  <!-- Table Container -->
+  <main class="table-container">
+    <div class="table-wrap">
+      <table class="crypto-table" id="cryptoTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Coin</th>
+            <th>Symbol</th>
+            <th>Price (USD)</th>
+            <th>24h Change</th>
+            <th>Market Cap</th>
+            <th>Volume (24h)</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- JS populates this -->
+        </tbody>
+      </table>
+
+      <!-- Skeleton Loader -->
+      <div class="skeleton-wrap" id="skeletonWrap">
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">&#9711;</div>
+        <p>No coins match your search.</p>
+        <button class="btn-reset" onclick="document.getElementById('searchInput').value='';filterAndRender();">Reset</button>
+      </div>
+
+      <!-- Error State -->
+      <div class="error-state" id="errorState">
+        <div class="error-icon">&#9888;</div>
+        <p id="errorMsg">Failed to fetch data.</p>
+        <button class="btn-reset" onclick="fetchWithAsync()">Retry</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Data via <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko API</a> &nbsp;&middot;&nbsp; Prices in USD &nbsp;&middot;&nbsp; Updates every 60s</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
